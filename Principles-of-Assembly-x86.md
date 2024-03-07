@@ -26,7 +26,10 @@ We'll talk a little about computer architecture and the CPU and its operation, b
 
 ### Architecture and the CPU
 To demonstrate how a computer works, we need to talk about architectures.
-For this, we'll use the most popular architecture in computers, which is the Von Neumann architecture.
+For this, we'll use the most popular architecture in desktop computers, which is the Von Neumann architecture.
+
+![von neumann](https://github.com/Kuvrot/Principles-of-Assembly-x86/assets/23508114/45b7be56-a3b0-4fb8-bc80-12ff146b9699)
+
 
 - CU (Control Unit): manages and controls the computer.
 - ALU (Arithmetic Logic Unit): is responsible for processing data by performing arithmetic (addition, subtraction, multiplication, division) or logical (AND, OR, NOT, etc.) operations.
