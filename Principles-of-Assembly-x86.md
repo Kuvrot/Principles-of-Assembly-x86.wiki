@@ -115,3 +115,133 @@ In the data section, we define the data to be used in the program.
 
 ```c
 section .data
+    msg db "Hello world!" , 0xa
+    len equ $- msg
+```
+
+`, 0xa` is equal to 10 in decimal, and it translates to `\n` in **ASCII**.
+
+Next, "_start" is indicated as the starting point.
+
+```c
+section .text
+    global _start:
+```
+
+_start can be seen as the main function in C or C++.
+
+To print a string on the screen, we first need to set up the registers. We'll be using the registers `EAX`, `EBX`, `ECX`, and `EDX`, which are 32-bit general-purpose registers.
+
+The registers will have the following values:
+* eax = 4
+* ebx = 1
+* ecx = msg (the string)
+* edx = len (the length of the string)
+
+The registers must be set up this way because once the registers are configured, we'll make an interrupt (`int 0x80`), which will make a system call (syscalls).
+
+If you look at the **syscalls** table for 32-bit systems, you'll see the following:
+
+| NR | syscall name   |
+|----|----------------|
+| 0  | restart_syscall|
+| 1  | exit           |
+| 2  | fork           |
+| 3  | read           |
+| 4  | write          |
+| ...| ...            |
+
+The number 4 refers to writing, which is why we assign it to the **eax** register.
+
+The `write` syscall requires arguments, which are found in the other registers:
+
+- **ebx** indicates where we want to write; the number 1 indicates that we want to write to the screen.
+- **ecx** contains the string we want to print.
+- **edx** contains the size of the string we want to print.
+
+```c
+_start:
+    mov eax , 0x4
+    mov ebx , 0x1
+    mov ecx , msg
+    mov edx , len
+``` 
+
+The registers are now configured, but we haven't told the system what to do with them yet. It's as if we have the following variables in C:
+
+```c
+int eax = 4, ebx = 1, ecx = msg, int edx = len;
+```
+
+The variables are assigned, but nothing has been done with them yet.
+
+For this, we'll make the system call using `int 0x80` for 32-bit systems and `syscall` for 64-bit systems, as follows:
+
+```c
+_start:
+    mov eax , 0x4
+    mov ebx , 0x1
+    mov ecx , msg
+    mov edx , len
+    int 0x80
+``` 
+
+This will write our string to the screen.
+
+Now, to finish our program, we need to tell the system that we want to exit.
+
+Take another look at the **syscalls** table:
+
+| NR | syscall name |
+|----|--------------|
+| 0  | restart_syscall|
+| 1  | exit          |
+
+Notice that number 1 indicates exiting. We then need to clear the **ebx** register, setting it to 0.
+
+```c
+mov eax , 0x1
+xor ebx , ebx
+```
+
+Note that we're using `xor ebx , ebx` instead of `mov ebx , 0x0`. If you analyze the truth table of **XOR**, you'll see that if both inputs are the same, it returns 0.
+
+| A | B | Output |
+|---|---|--------|
+| 0 | 0 | 0      |
+| 0 | 1 | 1      |
+| 1 | 0 | 1      |
+| 1 | 1 | 0      |
+
+Using `mov ebx , 0x0` is correct and equally valid, but for a computer, executing an **XOR** gate is faster than the `mov` instruction.
+
+Now we're in the same situation as mentioned earlier, where the registers are configured but we haven't told the system what to do with them. So, we'll make an interrupt to make the system call. This results in:
+
+```c
+mov eax , 0x1
+xor ebx , ebx
+int 0x80
+```
+
+With this, our program is finished, as follows:
+
+```c
+section .data
+    msg db "Hello world!" , 0xa
+    len equ $- msg
+    
+section .text
+    global _start:
+    
+_start:
+    mov eax , 0x4
+    mov ebx , 0x1
+    mov ecx , msg
+    mov edx , len
+    int 0x80
+    
+    mov eax , 0x1
+    xor ebx , ebx
+    int 0x80
+```
+
