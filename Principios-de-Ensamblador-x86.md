@@ -203,9 +203,9 @@ Esto escribirá nuestra cadena en pantalla.
 ```c
 printf(1 , msg , len);
 ``` 
-donde **eax** equivale a `printf` , donde los demás registros serían sus argumentos.   
+donde **eax** equivaldría a `printf()` , y donde los demás registros serían sus argumentos.   
 
-Ahora para finalizar nuestro programa debemos indicarle al sistema que queremos salir.
+Para finalizar nuestro programa debemos indicarle al sistema que queremos salir.
 
 Observe de nuevo la tabla de **syscalls**
 | NR |syscall name  |
