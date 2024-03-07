@@ -198,6 +198,13 @@ _start:
 ``` 
 
 Esto escribirá nuestra cadena en pantalla.
+
+Ésto podríamos compararlo con lenguajes de mas alto nivel como C.
+```c
+printf(1 , msg , len);
+``` 
+donde **eax** equivale a `printf` , donde los demás registros serían sus argumentos.   
+
 Ahora para finalizar nuestro programa debemos indicarle al sistema que queremos salir.
 
 Observe de nuevo la tabla de **syscalls**
