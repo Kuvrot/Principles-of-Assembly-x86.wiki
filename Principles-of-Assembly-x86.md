@@ -188,6 +188,13 @@ _start:
 
 This will write our string to the screen.
 
+This could be compared to higher-level languages like C.
+```c
+printf(1, msg, len);
+```
+Here, **eax** would be equivalent to `printf()`, and the other registers would be its arguments.
+
+
 Now, to finish our program, we need to tell the system that we want to exit.
 
 Take another look at the **syscalls** table:
