@@ -1,5 +1,5 @@
 Welcome!
 
 ## Language
-English
-Spanish
+- English
+- Spanish
