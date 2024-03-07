@@ -27,7 +27,8 @@ Se hablará un poco sobre la arquitectura de una computadora, y del CPU y su fun
 Para demostrar el funcionamiento de una computadora, debemos hablar de arquitecturas.
 Para esto vamos a usar la arquitectura mas popular en computadoras, que es la arquitectura Von Neumann.
 
-[image: von neumann architecture]
+![von neumann](https://github.com/Kuvrot/Principles-of-Assembly-x86/assets/23508114/548fa2ff-c57c-4fd9-9857-a33180fa2ca1)
+
 
  - CU (Unidad de control): gestiona y controla la computadora.
  - ALU (Unidad Aritmética lógica): Se encarga del procesamiento de datos realizando operaciones aritméticas (suma, resta, multiplicación, división) o lógicas (AND , OR, NOT, etcétera.).
