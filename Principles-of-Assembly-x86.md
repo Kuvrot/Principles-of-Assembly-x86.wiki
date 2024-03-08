@@ -11,7 +11,7 @@ It is expected that the reader has basic programming knowledge, as assembly lang
 
 The topics that will cover are: logic gates, computer architecture, and CPU operation, and then proceed to develop 6 simple programs in x86 assembly.
 
-This document is in the public domain, as the author believes that knowledge should be free and available to all. This book, as well as the code used, are also publicly published under the GPL3 license.
+This document is in the public domain, as the author believes that knowledge should be free and available to all. This book, as well as the code used, are also publicly published under [unlicensed](https://github.com/Kuvrot/Principles-of-Assembly-x86?tab=Unlicense-1-ov-file).
 
 The term "public domain" refers to the condition in which a work, whether literary, artistic, musical, or technical, lacks copyright and is available for use without restrictions. In the case of this book and the code used in it, the author has chosen to place them in the public domain.
 
@@ -39,14 +39,14 @@ Memory is responsible for storing data and instructions for later execution, man
 In the Von Neumann architecture, the same memory is used to store data and instructions, while in other architectures such as the Harvard architecture, data and instructions have their own memories.
 
 ### x86 Architecture
-Currently, and for many years, there are two main architectures, x86 and ARM, both work for different CPU designs. x86 is a CPU architecture based on the CISC (Complex Instruction Set Computing) design, while ARM processors follow a RISC (Reduced Instruction Set Computing) design.
+Currently, and for many years, there have been two main architectures, x86 and ARM, both work for different CPU designs. x86 is a CPU architecture based on the CISC (Complex Instruction Set Computing) design, while ARM processors follow a RISC (Reduced Instruction Set Computing) design.
 
 Simply put, CISC uses complex instructions, with the advantage of writing less code, while RISC uses simpler instructions, which increases energy efficiency, with the consequence of requiring more code.
 
-For desktop and laptop computers, the most popular processors are of the x86 architecture, while ARM architecture processors are more commonly used in mobile devices due to their energy efficiency.
+For desktop and laptop computers, the most popular processors are the ones with the x86 architecture, while ARM architecture processors are more commonly used in mobile devices due to their energy efficiency.
 
 ### Registers
-It is widely known that computers have many memories, including main memory and secondary memory. Where main memory includes RAM and Cache, but there is a much faster memory inside the processor called registers, which are memories integrated into the processor and are extremely fast. These memories are responsible for storing one data at a time, so if we observe how they work, we can see that they are basically made of flip-flops.
+It is widely known that computers have many memories, including main memory and secondary memory. Where main memory includes RAM and Cache, but there is a much faster memory inside the processor called registers, which are memories integrated into the CPU and are extremely fast. These memories are responsible for storing one data at a time, so if we observe how they work, we can see that they are basically made of flip-flops.
 
 There are several types of registers, but the most important and most commonly used are the General Purpose Registers (GPR), which are registers available for storing information, and they have different capacities. If the registers with the highest capacity of your CPU are 64 bits, then your system is considered 64-bit, that's why there are 32-bit and 64-bit systems.
 
@@ -58,15 +58,15 @@ x86 has two syntaxes:
 * Intel
 * AT&T
 
-Both are widely used, and later on, we'll see a little difference between them, but all the programs worked on here will be done with the **Intel** syntax. Because it's the simplest and it's what's worked with **NASM**.
+Both are widely used, and later on, we'll see a little difference between them, but all the programs worked on here will be done with the **Intel** syntax. Because it's the simplest and is used in **NASM**.
 
-However, it's highly recommended to learn the **AT&T** syntax as well, as it's used when programming assembly in C and C++.
+However, it's highly recommended to learn the **AT&T** syntax as well, as it's used when programming inline assembly in C or C++.
 
 The basic syntax would be as follows:
 ```[instruction] [operand1], [operand2]```
 
 ### Instructions
-There are several instructions for assembly such as: `mov, add, sub, mul, div`, which allow us to tell the CPU what to do. These instructions have a binary operation code so that the CPU can understand them, and these operation codes are assigned by the processor manufacturer, so they may vary depending on the processor and the manufacturer.
+There are several instructions for assembly such as: `mov, add, sub, mul, div`, which allow us to tell the CPU what to do. These instructions have a binary operation code so that the CPU can understand them, and these operation codes are assigned by the CPU manufacturer, so they may vary depending of the manufacturer.
 
 That is, we could imagine that the processor has an internal table that looks similar to this:
 
@@ -79,11 +79,11 @@ That is, we could imagine that the processor has an internal table that looks si
 | ... | ... |
 
 ### Example
-Suppose you have a CPU with a 32-bit register called ACC, and you have two numbers you want to add denoted by n1 and n2.
+Suppose you have a CPU with a 32-bit register called ACC, and you have two numbers that you want to add denoted by n1 and n2.
 
-First, move the value of n1 to the ACC register
+First, move the value of n1 to the ACC register.
 `move acc, n1`
-Now ACC is storing n1, and the addition of n2 will proceed
+Now ACC is storing n1, and then, the addition of n2 will proceed.
 `add acc, n2`
 So the value of the ACC register is now equal to the addition of n1 and n2.
 
@@ -131,7 +131,7 @@ section .text
     global _start:
 ```
 
-_start can be seen as the main function in C or C++.
+_start can be seen as the `main` function in C or C++.
 
 To print a string on the screen, we first need to set up the registers. We'll be using the registers `EAX`, `EBX`, `ECX`, and `EDX`, which are 32-bit general-purpose registers.
 
@@ -141,7 +141,7 @@ The registers will have the following values:
 * ecx = msg (the string)
 * edx = len (the length of the string)
 
-The registers must be set up this way because once the registers are configured, we'll make an interrupt (`int 0x80`), which will make a system call (syscalls).
+The registers must be set up this way because once the registers are configured, we'll make an interruption (`int 0x80`), which will make a system call (syscalls).
 
 If you look at the **syscalls** table for 32-bit systems, you'll see the following:
 
@@ -156,7 +156,7 @@ If you look at the **syscalls** table for 32-bit systems, you'll see the followi
 
 The number 4 refers to writing, which is why we assign it to the **eax** register.
 
-The `write` syscall requires arguments, which are found in the other registers:
+The `write` **syscall** requires arguments, which are found in the other registers:
 
 - **ebx** indicates where we want to write; the number 1 indicates that we want to write to the screen.
 - **ecx** contains the string we want to print.
