@@ -2,21 +2,21 @@
 ## Prefacio
 Desde los inicios de la informática, el lenguaje ensamblador ha sido necesario para comunicarse con la computadora. Podríamos definirlo como una versión de código máquina legible por un humano. Muchos consideran ensamblador como algo muy antiguo y obsoleto, pero no es así. Tener conocimientos en ensamblador sigue siendo necesario, ya sea para realizar ingeniería inversa o para optimizar proyectos. Y muchos microprocesadores a día de hoy se siguen programando con ensamblador.
 
-Éste libro está dirigido a desarrolladores que desean entender más a profundidad el funcionamiento de una computadora o de una Unidad de Procesamiento Central. El objetivo del libro es ayudar al lector a deshacerse de ese temor que puede llegar a ocasionar el lenguaje ensamblador, pues puede considerarse que tener conocimientos en en ensamblador es algo fundamental para ser un buen programador. 
+Éste documento está dirigido a desarrolladores que desean entender más a profundidad el funcionamiento de una computadora o de una Unidad de Procesamiento Central. El objetivo del libro es ayudar al lector a deshacerse de ese temor que puede llegar a ocasionar el lenguaje ensamblador, pues puede considerarse que tener conocimientos en en ensamblador es algo fundamental para ser un buen programador. 
 
 El documento nace de la limitada cantidad de recursos que existen para aprender cualquier lenguaje ensamblador (en comparación con otros lenguajes).
 
 Se espera del lector que tenga conocimientos básicos en programación, pues ensamblador es un lenguaje difícil y puede ser necesario hacer referencias a otros lenguajes para que el lector pueda entender los conceptos que se mencionen. Además que es necesario conocer algunos términos.
 
-El libro abarcará compuertas lógicas, la arquitectura de computadoras, y el funcionamiento del CPU, para posteriormente realizar 6 simples programas en ensamblador x86.
+Se abarcará compuertas lógicas, la arquitectura de computadoras, y el funcionamiento del CPU, para posteriormente realizar 6 simples programas en ensamblador x86.
 
-Éste libro se encuentra bajo dominio público, ya que el autor considera que el conocimiento debe ser libre y disponible para todos. Éste libro, así como el código usado se encuentran publicados igualmente de manera pública bajo licencia GPL3.
+El documento se encuentra bajo dominio público, ya que el autor considera que el conocimiento debe ser libre y disponible para todos. Éste libro, así como el código usado se encuentran publicados igualmente de manera pública bajo licencia GPL3.
 
 El término "dominio público" se refiere a la condición en la que una obra, ya sea literaria, artística, musical o técnica, carece de derechos de autor y está disponible para su uso sin restricciones. En el caso de este libro y el código utilizado en él, el autor ha optado por colocarlos en dominio público.
 
 Esto significa que cualquier persona tiene el derecho de acceder, utilizar, modificar y distribuir el contenido de este libro y su código fuente de forma totalmente libre y sin restricciones legales. El autor sostiene la convicción de que el conocimiento debe ser accesible para todos, y el dominio público promueve la colaboración y el avance en el campo de la programación y la informática.
 
-Al liberar este libro y su contenido bajo dominio público, se busca fomentar un ambiente de aprendizaje abierto y colaborativo, donde los lectores puedan aprovechar plenamente el material sin preocuparse por cuestiones de derechos de autor.
+Al liberar el contenido bajo dominio público, se busca fomentar un ambiente de aprendizaje abierto y colaborativo, donde los lectores puedan aprovechar plenamente el material sin preocuparse por cuestiones de derechos de autor.
 
 ## Arquitectura de la computadora y CPU
 
