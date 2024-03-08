@@ -3,21 +3,21 @@
 ## Preface
 Since the beginning of computing, assembly language has been necessary to communicate with the computer. We could define it as a human-readable version of machine code. Many consider assembly language to be very old and obsolete, but that's not the case. Having knowledge in assembly language is still necessary, whether for reverse engineering or optimizing projects. And many microprocessors still use assembly language programming today.
 
-This book is aimed at developers who want to understand more deeply how a computer or a Central Processing Unit (CPU) works. The goal of the book is to help the reader overcome any fear that assembly language might cause, as having knowledge in assembly language can be considered fundamental to being a good programmer.
+This document is aimed at developers who want to understand more deeply how a computer or a Central Processing Unit (CPU) works. The goal of the book is to help the reader overcome any fear that assembly language might cause, as having knowledge in assembly language can be considered fundamental to being a good programmer.
 
 The document arises from the limited amount of resources available for learning any assembly language (compared to other languages).
 
 It is expected that the reader has basic programming knowledge, as assembly language is a difficult language, and it may be necessary to refer to other languages for the reader to understand the concepts mentioned. Additionally, it is necessary to know some terms.
 
-The book will cover logic gates, computer architecture, and CPU operation, and will then proceed to develop 6 simple programs in x86 assembly.
+The topics that will cover are: logic gates, computer architecture, and CPU operation, and then proceed to develop 6 simple programs in x86 assembly.
 
-This book is in the public domain, as the author believes that knowledge should be free and available to all. This book, as well as the code used, are also publicly published under the GPL3 license.
+This document is in the public domain, as the author believes that knowledge should be free and available to all. This book, as well as the code used, are also publicly published under the GPL3 license.
 
 The term "public domain" refers to the condition in which a work, whether literary, artistic, musical, or technical, lacks copyright and is available for use without restrictions. In the case of this book and the code used in it, the author has chosen to place them in the public domain.
 
 This means that anyone has the right to access, use, modify, and distribute the content of this book and its source code freely and without legal restrictions. The author holds the conviction that knowledge should be accessible to all, and the public domain promotes collaboration and advancement in the field of programming and computer science.
 
-By releasing this book and its content into the public domain, the aim is to foster an environment of open and collaborative learning, where readers can fully utilize the material without worrying about copyright issues.
+By releasing the content into the public domain, the aim is to foster an environment of open and collaborative learning, where readers can fully utilize the material without worrying about copyright issues.
 
 ## Computer Architecture and CPU
 
