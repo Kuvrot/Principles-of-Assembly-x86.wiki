@@ -10,7 +10,7 @@ Se espera del lector que tenga conocimientos básicos en programación, pues ens
 
 Se abarcará compuertas lógicas, la arquitectura de computadoras, y el funcionamiento del CPU, para posteriormente realizar 6 simples programas en ensamblador x86.
 
-El documento se encuentra bajo dominio público, ya que el autor considera que el conocimiento debe ser libre y disponible para todos. Éste libro, así como el código usado se encuentran publicados igualmente de manera pública bajo licencia GPL3.
+El documento se encuentra bajo dominio público, ya que el autor considera que el conocimiento debe ser libre y disponible para todos. Éste libro, así como el código usado se encuentran publicados igualmente de manera pública bajo licencia [unlicensed](https://github.com/Kuvrot/Principles-of-Assembly-x86?tab=Unlicense-1-ov-file).
 
 El término "dominio público" se refiere a la condición en la que una obra, ya sea literaria, artística, musical o técnica, carece de derechos de autor y está disponible para su uso sin restricciones. En el caso de este libro y el código utilizado en él, el autor ha optado por colocarlos en dominio público.
 
@@ -48,7 +48,6 @@ Para las computadoras de escritorio y portátiles, los procesadores mas populare
 ### Registros
 De manera popular, se sabe que los computadores cuentan con muchas memorias, siendo estos la memoria principal y la memoria secundaria. En donde la memoria principal contempla la **RAM ** y la **Caché**, pero existe una memoria mucho más rápida dentro del procesador que son los **registros**, que son memorias integradas en el procesador y que son sumamente rápidas. Estas memorias se encargan de guardar un dato a la vez, por lo que si observamos como funcionan, podremos observar que básicamente están hechas de **flip-flops**.
 
-![GPR scheme](https://drive.google.com/file/d/1jeaOe954EqTjXRHm302YumaGtyniPtjG/view?usp=sharing
 
 Existen varios tipos de registros, pero los más importantes y que mas se van a usar son los **Registros de Propósito General** (GPR), que son registros que tenemos disponibles para almacenar información, y que cuentan con diferentes capacidades. Si los registros con más capacidad de tu **CPU** son de 64 bits, entonces se considera que tu sistema es de 64 bits,  por eso es que hay sistemas de 32 y 64 bits.
 
