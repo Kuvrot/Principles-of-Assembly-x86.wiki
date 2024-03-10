@@ -258,6 +258,289 @@ _start:
 
 ```
 
+## Ejercicio 2: Adición y sustracción de dos números
+Un programa que sume y reste dos números e imprima el resultado en pantalla.
+Para éste programa usaremos los números 6 y 3:
+* n1 = 6
+* n2 = 3
+
+Primero se verá como sumar dos números e imprimir el resultado en pantalla.
+
+Se inicializan los datos
+```c
+section .data
+n1 db '6'
+n2 db '3'
+```
+(Los datos se inicializan como carácter por cuestiones prácticas).
+
+Se declara `_start` como el punto de inicio:
+```c
+section .text
+	global _start
+```
+Movamos los datos `n1` y `n2` a los registros `eax` y `ebx` respectivamente.
+
+```c
+_start:
+	mov eax , [n1]
+	mov ebx , [n2]
+```
+Las llaves `[]`  se utilizan para indicar que queremos acceder al contenido en la dirección dada (en NASM).
+
+Es decir que el CPU va a entender: "Mover el contenido de la dirección de memoria `n1` al registro `eax`", y lo mismo para el registro ebx.
+
+Para saber cuando usar las llaves y cuando no, planteo la siguiente propuesta:
+ * Si el dato interactúa con registros entonces entonces hay que usar llaves, de lo contrario, no. 
+
+Para sumar n1 y n2, se deberá convertir la cadena a numero y para imprimirlo, se deberá convertir de vuelta a cadena. Para realizar esto, se hace por medio de sumar o restar '0' al dato.
+
+Para operaciones de suma y resta se utilizan las instrucciones `add` para adición  y `sub` para sustracción.
+
+```c
+_start:
+	mov eax , [n1]
+	mov ebx , [n2]
+	sub eax , '0'
+	sub ebx , '0'
+```
+
+La razón del por que se resta un `'0'` , tiene que ver con el código ASCII. Cuando se le dice al registro `eax` que almacene `n1` y  se le reste `'0'`, el CPU resta los valores ASCII.
+
+* 6 en código ASCII equivale a 54
+* 0 en código ASCII equivale a 48
+
+* 54 - 48 = 6
+
+Lo mismo para la suma
+Si a ese 6 se le suma '0':
+6 + 48 = 54
+Es decir que:
+6 + 48 = '6'
+porque 54 en ASCII es igual a '6'.  
+
+Posteriormente se sumarán los dos registros y el resultado (que quedará en `eax`) se moverá de vuelta a `n1`
+
+Pero antes de mover el valor de vuelta a `n1`, es necesario volver a convertir el contenido del registro `eax` a cadena con `add eax , '0'`. Y posteriormente se podrá mover el valor del registro `eax` a `n1`.
+
+```c
+_start:
+	mov eax , [n1]
+	mov ebx , [n2]
+	sub eax , '0'
+	sub ebx , '0'
+	add eax , ebx
+	add eax , '0'
+	mov [n1] , eax
+	
+```
+
+Para imprimir el número hacemos el mismo procedimiento que el Ejercicio 1 y terminamos el programa.
+
+```c
+section .data
+    n1 db '6'
+    n2 db '3'
+    
+section .text
+    global _start:
+    
+_start:
+    mov eax , [n1]
+    mov ebx , [n2]
+    sub eax , '0'
+    sub ebx , '0'
+    add eax , ebx
+    add eax , '0'
+    mov [n1] , eax
+    
+    mov eax , 0x4
+    mov ebx , 0x1
+    mov ecx , n1
+    mov edx , 0x1
+    int 0x80
+    
+    mov eax , 0x1
+    xor ebx , ebx
+    int 0x80
+ 
+```
+
+A modo de práctica, trate de realizar la resta por tu cuenta.
+
+Ahora suponga que quiere un dato específico para el resultado de la suma, y un dato específico para la resta.
+
+Para esto necesitamos inicializar dos datos que se llamarán `sum` para el resultado de la suma y `res` para el resultado de la resta. Pero se declararán en la sección `.data`, si no en otra sección llamada `.bss`, la cual es para declarar datos no inicializados.
+
+```c
+section .bss
+    sum resb 1 
+    res resb 1
+```
+`resb` significa «reservar byte», y el número a continuación indica cuántos bytes queremos reservar. En este caso solo se necesita uno.
+
+Puede surgir la siguiente duda: ¿por qué no simplemente declararlas en la sección `.data` e inicializar los datos con valor 0?. La respuesta es que es posible, sin embargo hay que tomar en cuenta que al inicializar el dato, esto consume tiempo de CPU, por lo que el programa tardará más en iniciar. Es verdad que la diferencia en este caso sería mínima, pero ésto es ingeniería, y el deber de un ingeniero es resolver problemas de la manera mas eficiente posible.
+
+Dicho esto, los datos quedarían de la siguiente manera:
+
+```c
+section .data
+    n1 db '6'
+    n2 db '3'
+
+section .bss
+    sum resb 1 
+    res resb 1
+```
+
+Ahora se combinará el proceso de suma de números anterior, pero ahora asignando los resultados aritméticos a sus respectivos datos.
+
+```c
+_start:
+    mov eax , [n1]
+    mov ebx , [n2]
+    sub eax , '0'
+    sub ebx , '0'
+    add eax , ebx
+    add eax , '0'
+    mov [sum] , eax
+    mov eax , [n1]
+    sub eax , '0'
+    sub eax , ebx
+    add eax , '0'
+    mov [res] , eax
+    
+    ;Ending the program
+    mov eax , 0x1
+    xor ebx , ebx
+    int 0x80
+
+```
+Y ahora solo queda imprimir los resultados:
+
+```c
+_start:
+    mov eax , [n1]
+    mov ebx , [n2]
+    sub eax , '0'
+    sub ebx , '0'
+    add eax , ebx
+    add eax , '0'
+    mov [sum] , eax
+    mov eax , [n1]
+    sub eax , '0'
+    sub eax , ebx
+    add eax , '0'
+    mov [res] , eax
+
+   ;printing the addition result
+    mov eax , 0x4
+    mov ebx , 0x1
+    mov ecx , sum
+    mov edx , 0x1
+    int 0x80
+    
+   ;printing the substraction result
+    mov eax , 0x4
+    mov ebx , 0x1
+    mov ecx , res
+    mov edx , 0x1
+    int 0x80
+    
+    ;Ending the program
+    mov eax , 0x1
+    xor ebx , ebx
+    int 0x80
+
+```
+
+Al terminar el programa se debería tener la siguiente salida:
+```
+93
+```
+
+Si se quiere imprimir una nueva linea para tener la siguiente salida:
+```
+9
+3
+```
+
+Se debe inicializar un dato con valor 0xa `newline db 0xa`, esto es porque 0xa que es igual a 10, y que es igual  '/n' en ASCII
+
+y simplemente la imprimimos después de imprimir la adición: 
+
+```c
+section .data
+    n1 db '6'
+    n2 db '3'
+    newline db 0xa
+
+section .bss
+    sum resb 1 
+    res resb 1
+    
+section .text
+    global _start:
+    
+_start:
+    mov eax , [n1]
+    mov ebx , [n2]
+    sub eax , '0'
+    sub ebx , '0'
+    add eax , ebx
+    add eax , '0'
+    mov [sum] , eax
+    mov eax , [n1]
+    sub eax , '0'
+    sub ebx , eax
+    add eax , '0'
+    mov [res] , eax
+    
+    ;printing the addition
+    
+    mov eax , 0x4
+    mov ebx , 0x1
+    mov ecx , sum
+    mov edx , 0x1
+    int 0x80
+    
+    ;printing a new line
+    mov eax , 0x4
+    mov ebx , 0x1
+    mov ecx , newline
+    mov edx , 0x1
+    int 0x80
+    
+    ;printing the substraction result
+    mov eax , 0x4
+    mov ebx , 0x1
+    mov ecx , res
+    mov edx , 0x1
+    int 0x80
+    
+    mov eax , 0x1
+    xor ebx , ebx
+    int 0x80
+
+
+```
+Y deberíamos tener la siguiente salida:
+```
+9
+3
+```
+Y de esta manera el programa queda terminado.
+
+
+
+
+
+
+
+
+
+
+
 
 
 
