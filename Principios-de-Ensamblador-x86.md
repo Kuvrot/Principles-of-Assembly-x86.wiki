@@ -454,7 +454,7 @@ _start:
 
 ```
 
-Al terminar el programa se debería tener la siguiente salida:
+Al terminar el programa debería tener la siguiente salida:
 ```
 93
 ```
@@ -524,7 +524,7 @@ _start:
 
 
 ```
-Y deberíamos tener la siguiente salida:
+Y debería tener la siguiente salida:
 ```
 9
 3
