@@ -104,7 +104,7 @@ NASM (Netwide Assembler) is a free assembler for the Intel x86 platform, where p
 ### Starting the Program
 - Ubuntu
 	* Assuming our file name is "program.asm"
- ``` nasm -f elf_32 -o program.o program.asm ```
+ ``` nasm -f elf32 -o program.o program.asm ```
     * Create the executable:
  ``` ld -m elf_i386 -o program program.o```
    * Run the program:
